@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install fonts
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y fonts-liberation fonts-dejavu-core
+      - name: Install package
+        run: python -m pip install -e ".[dev]"
+      - name: Tests (no Office)
+        run: python -m pytest
+      - name: Build the demo deck
+        run: |
+          deckwright check examples/demo.md
+          deckwright build examples/demo.md -o out/demo.pptx
+          deckwright verify out/demo.pptx --no-com

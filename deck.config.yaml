@@ -1,0 +1,29 @@
+# Default frame profile. It is an original placeholder: bring your own template.
+# The elements follow the chart and layout types that think-cell users know
+# (waterfall, funnel, agenda, circular flow, process lanes). deckwright draws them
+# itself with native PowerPoint shapes. It does not need or include think-cell.
+default: think-cell-style
+
+profiles:
+  think-cell-style:
+    template: templates/blank-16x9.pptx
+    settings:
+      title_size: 18
+      # The form used when a slide does not name one.
+      component_defaults:
+        agenda: {form: list}
+        funnel: {shape: bars}
+        waterfall: {mode: bridge}
+        hub_spoke: {arrows: both}
+        cause_effect: {operator: plus}
+      # Elements a slide may use. null allows every form of the element.
+      approved:
+        agenda: ~
+        waterfall: ~
+        funnel: ~
+        cycle: ~
+        hub_spoke: ~
+        cause_effect: ~
+        venn: ~
+        swimlane: ~
+        quote: ~

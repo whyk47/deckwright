@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# build and render output
+out/
+*.build.json
+*_png/
+*_assets/
+
+# Office lock files and local tool state
+~$*
+.deckwright/
