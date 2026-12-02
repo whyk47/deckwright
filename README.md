@@ -10,6 +10,17 @@
 
 *The demo deck, built from [`examples/demo.md`](examples/demo.md) and rendered with PowerPoint. All data is invented.*
 
+## Showcase
+
+Slides from a case-competition deck (CBS Global 2026, ROCKWOOL case) made with this workflow: native shapes, tables and think-cell-compatible elements, all editable in PowerPoint.
+
+![Title slide: Every Order Set in Stone](docs/images/showcase-title.jpg)
+
+| | |
+| --- | --- |
+| ![Context slide with strengths, threats and a growth gap](docs/images/showcase-context.png) | ![Insight slide: how each buyer judges insulation and where competitors sit](docs/images/showcase-insight.png) |
+| ![Recommendation slide: performance advisory with a protection terms table](docs/images/showcase-recommendation.png) | ![Rollout slide: four-year timeline, go or no-go gates and a risk matrix](docs/images/showcase-rollout.png) |
+
 ## Why
 
 Slides drawn by hand are slow to change and hard to compare in version control. Slides exported as pictures cannot be edited.
