@@ -6,15 +6,35 @@
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
-![Contact sheet of the nine demo slides: agenda, waterfall, funnel, cycle, hub and spoke, cause and effect, Venn, swimlane and quote](docs/images/sheet.png)
+## Concurrent editing in PowerPoint
 
-*The demo deck, built from [`examples/demo.md`](examples/demo.md) and rendered with PowerPoint. All data is invented.*
+The deck stays editable after the build. NUT Buddy is a PowerPoint task pane that lets several editors work on one deck at once. An editor can be a person or an agent. Each one asks for a change on the selected slide, and the change is applied in place.
+
+![PowerPoint with the NUT Buddy pane docked on the right. The slide filmstrip shows the hidden original slides greyed out and the revised slides shown. The pane lists the request and the agent's reply for slide 21.](docs/images/nutbuddy-in-powerpoint.png)
+
+The ROCKWOOL deck, edited through the pane. In the filmstrip, slides 21 and 23 are the hidden originals and 22 is the revision that the add-in inserted after 21.
+
+Before and after of two requests made through the pane. The add-in hid the original slide and inserted the revision straight after it. Both slides stay in the deck, so a reviewer can compare and revert.
+
+![Before and after: a made-to-order supply slide gains stakeholder cards and a cleaner flow diagram](docs/images/edit-before-after-1.png)
+
+![Before and after: a consignment slide gains participant icons and tighter value text](docs/images/edit-before-after-2.png)
+
+The full threads behind the second pair. Each thread names the slide, the instruction and the agent's reply.
+
+<img src="docs/images/nutbuddy-thread.png" alt="NUT Buddy pane with two threads on slide 21: make it more concise to remove overflow, and replace with compact persona cards, each with the agent's DONE reply" width="360">
+
+- **Selection-aware.** The pane reads the selected slide, text or shape and sends it with the request.
+- **Threads per file.** Requests and replies are grouped by deck, so everyone sees the same history.
+- **Steer and interrupt.** Redirect a running edit, or stop it.
+- **Surgical edits.** Small changes happen in place. A major rewrite adds a revised slide after the original and hides the original, so no work is lost.
+- **Conflicts.** A concurrent edit by a person always wins. The agent's change is reshaped around it.
+
+The add-in runs against a private local dispatcher, so its code is not part of this repository. This repository contains the deck engine and the review CLI below.
 
 ## Showcase
 
 Slides from a case-competition deck (CBS Global 2026, ROCKWOOL case) made with this workflow: native shapes, tables and think-cell-compatible elements, all editable in PowerPoint.
-
-![Title slide: Every Order Set in Stone](docs/images/showcase-title.jpg)
 
 | | |
 | --- | --- |
@@ -165,32 +185,6 @@ This repository ships nine components. `deckwright components NAME` prints every
 | `venn` | 2 or 3 overlapping circles | `circles` |
 | `swimlane` | Lanes by steps, with linked boxes | `lanes`, `steps`, `boxes` |
 | `quote` | A quotation with attribution and an optional photo | `quote`, `who` |
-
-## Concurrent editing in PowerPoint
-
-The deck stays editable after the build. NUT Buddy is a PowerPoint task pane that lets several editors work on one deck at once. An editor can be a person or an agent. Each one asks for a change on the selected slide, and the change is applied in place.
-
-![PowerPoint ribbon with the NUT Buddy button highlighted](docs/images/nutbuddy-ribbon.png)
-
-![NUT Buddy task pane showing the Connected status and a request box for the selected slide](docs/images/nutbuddy-pane.png)
-
-Before and after of two requests made through the pane. The add-in hid the original slide and inserted the revision straight after it. Both slides stay in the deck, so a reviewer can compare and revert.
-
-![Before and after: a made-to-order supply slide gains stakeholder cards and a cleaner flow diagram](docs/images/edit-before-after-1.png)
-
-![Before and after: a consignment slide gains participant icons and tighter value text](docs/images/edit-before-after-2.png)
-
-The requests behind the second pair, as the pane shows them. Each thread names the slide, the instruction and the agent's reply.
-
-<img src="docs/images/nutbuddy-thread.png" alt="NUT Buddy pane with two threads on slide 21: make it more concise to remove overflow, and replace with compact persona cards, each with the agent's DONE reply" width="360">
-
-- **Selection-aware.** The pane reads the selected slide, text or shape and sends it with the request.
-- **Threads per file.** Requests and replies are grouped by deck, so everyone sees the same history.
-- **Steer and interrupt.** Redirect a running edit, or stop it.
-- **Surgical edits.** Small changes happen in place. A major rewrite adds a revised slide after the original and hides the original, so no work is lost.
-- **Conflicts.** A concurrent edit by a person always wins. The agent's change is reshaped around it.
-
-The add-in runs against a private local dispatcher, so its code is not part of this repository. This repository contains the deck engine and the review CLI below.
 
 ## Scripted edits (`deckwright-review`)
 
