@@ -2,7 +2,7 @@
 
 **Write a slide outline in Markdown. Get a native, editable PowerPoint deck. Then handle the review comments from the command line.**
 
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![CI](https://github.com/whyk47/deckwright/actions/workflows/ci.yml/badge.svg)](https://github.com/whyk47/deckwright/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
