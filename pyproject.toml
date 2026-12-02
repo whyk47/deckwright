@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "deckwright"
 version = "0.1.0"
-description = "Turn a Markdown outline into an editable PowerPoint deck, and apply review comments to Office files."
+description = "Turn a Markdown outline into an editable PowerPoint deck, and apply scripted edits to Office files."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }

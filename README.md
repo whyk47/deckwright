@@ -1,6 +1,6 @@
 # deckwright
 
-**Write a slide outline in Markdown. Get a native, editable PowerPoint deck. Then handle the review comments from the command line.**
+**Write a slide outline in Markdown. Get a native, editable PowerPoint deck. Then co-edit it with other people in PowerPoint.**
 
 [![CI](https://github.com/whyk47/deckwright/actions/workflows/ci.yml/badge.svg)](https://github.com/whyk47/deckwright/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -25,7 +25,7 @@ Slides from a case-competition deck (CBS Global 2026, ROCKWOOL case) made with t
 
 Slides drawn by hand are slow to change and hard to compare in version control. Slides exported as pictures cannot be edited.
 
-deckwright keeps the content in a text file. It draws each slide with PowerPoint shapes and text boxes, so another person can edit the result. When that person leaves comments, a second command line tool finds them, applies an edit and replies in the thread.
+deckwright keeps the content in a text file. It draws each slide with PowerPoint shapes and text boxes, so another person can edit the result. A PowerPoint add-on, NUT Buddy, lets several people and agents edit the same deck at the same time.
 
 ## Features
 
@@ -40,7 +40,7 @@ deckwright keeps the content in a text file. It draws each slide with PowerPoint
 - Frame profiles in `deck.config.yaml` hold the template and style for a folder of outlines.
 - No network access. Icons come from local files only.
 
-**Comment review** (`deckwright-review`)
+**Scripted edits** (`deckwright-review`)
 
 - Finds comments in Word, PowerPoint and Excel files, and filters on a mention such as `@bot`.
 - Makes a small edit in place.
@@ -166,34 +166,25 @@ This repository ships nine components. `deckwright components NAME` prints every
 | `swimlane` | Lanes by steps, with linked boxes | `lanes`, `steps`, `boxes` |
 | `quote` | A quotation with attribution and an optional photo | `quote`, `who` |
 
-## Review workflow
+## Concurrent editing in PowerPoint
 
-The default mentions are `@bot` and `@deckwright`. Replies start with `[deckwright]:`.
+The deck stays editable after the build. NUT Buddy is a PowerPoint task pane that lets several editors work on one deck at once. An editor can be a person or an agent. Each one asks for a change on the selected slide, and the change is applied in place.
 
-```mermaid
-sequenceDiagram
-    participant R as Reviewer
-    participant F as Office file
-    participant D as deckwright-review
-    participant E as Editor (person, script or agent)
+![PowerPoint ribbon with the NUT Buddy button highlighted](docs/images/nutbuddy-ribbon.png)
 
-    E->>D: watch FILE
-    R->>F: Add comment "@bot ..." and save
-    D->>F: Find the new comment
-    D->>F: Post a progress reply
-    D-->>E: Print the comment and exit
-    E->>D: inspect, anchor-hash
-    E->>D: apply --expect-hash ... --find ... --replace ...
-    alt Target text changed or missing
-        D-->>E: conflict (nothing written)
-    else Small edit
-        D->>F: Change the text in place
-    else Major edit
-        D->>F: Add the revision, hide or grey the original
-    end
-    E->>D: reply --id ... --text ...
-    D->>F: Reply in the same thread
-```
+![NUT Buddy task pane showing the Connected status and a request box for the selected slide](docs/images/nutbuddy-pane.png)
+
+- **Selection-aware.** The pane reads the selected slide, text or shape and sends it with the request.
+- **Threads per file.** Requests and replies are grouped by deck, so everyone sees the same history.
+- **Steer and interrupt.** Redirect a running edit, or stop it.
+- **Surgical edits.** Small changes happen in place. A major rewrite adds a revised slide after the original and hides the original, so no work is lost.
+- **Conflicts.** A concurrent edit by a person always wins. The agent's change is reshaped around it.
+
+The add-in runs against a private local dispatcher, so its code is not part of this repository. This repository contains the deck engine and the review CLI below.
+
+## Scripted edits (`deckwright-review`)
+
+The same edit rules are available from the command line, for scripts and agents. Replies start with `[deckwright]:`.
 
 ```bash
 deckwright-review scan report.pptx --mentions
@@ -203,28 +194,7 @@ deckwright-review apply report.pptx --slide 3 --find "old wording" --replace "ne
 deckwright-review reply report.pptx --id 1 --text "Updated the wording."
 ```
 
-Other commands are `find`, `open`, `progress` and `watch`. Run `deckwright-review COMMAND --help` for the options.
-
-If you omit `--mode`, the tool chooses. An edit is major when either text has more than one paragraph, or when more than 40% of the words change.
-
-A thread that has a final reply from the bot counts as addressed. A later reply from a person opens it again.
-
-### What works without Office
-
-"Closed" means that no Office application has the file open. "Live" editing goes through COM automation.
-
-| Task | Without Office and pywin32 | With Windows, Office and pywin32 |
-|---|---|---|
-| Scan comments | closed `.pptx`, `.docx`, `.xlsx` | also legacy formats and open files |
-| Apply an edit | closed `.pptx`, `.docx`, `.xlsx` | also open files |
-| Reply in a thread | closed `.pptx` with modern comments | Word, Excel and PowerPoint |
-| `anchor-hash` | closed files (reads the saved copy) | the same |
-
-When pywin32 is installed, Word and Excel scans and edits go through Office. The offline readers run only when pywin32 is absent.
-
-An offline major edit is simpler than a live one. For PowerPoint, the new slide holds plain text boxes. It does not copy pictures, charts or text formatting. A live edit duplicates the slide.
-
-Work on a copy until you trust the tool with your files. It saves changes into the file that you name.
+Other commands are `find`, `open`, `progress` and `watch`. Run `deckwright-review COMMAND --help` for the options. `apply` refuses to write if the target text changed since `anchor-hash`. It works on closed `.pptx`, `.docx` and `.xlsx` files, and on open files when pywin32 and Office are present. Work on a copy until you trust it.
 
 ## Architecture
 
@@ -293,7 +263,7 @@ Put `--bot-name` and `--trigger` before the command name.
 
 ## Limitations
 
-- `render`, the PowerPoint overflow check and live co-authoring need Windows, Microsoft Office and pywin32.
+- `render`, the PowerPoint overflow check and the NUT Buddy add-in need Windows, Microsoft Office and pywin32.
 - Without PowerPoint, `verify` cannot measure real text overflow. Open the deck and look at it.
 - Fonts that differ from the template font change how text fits.
 - This is a public subset of a larger private tool. It includes only the nine components above.
