@@ -174,6 +174,12 @@ The deck stays editable after the build. NUT Buddy is a PowerPoint task pane tha
 
 ![NUT Buddy task pane showing the Connected status and a request box for the selected slide](docs/images/nutbuddy-pane.png)
 
+Before and after of two requests made through the pane. The add-in hid the original slide and inserted the revision straight after it. Both slides stay in the deck, so a reviewer can compare and revert.
+
+![Before and after: a made-to-order supply slide gains stakeholder cards and a cleaner flow diagram](docs/images/edit-before-after-1.png)
+
+![Before and after: a consignment slide gains participant icons and tighter value text](docs/images/edit-before-after-2.png)
+
 - **Selection-aware.** The pane reads the selected slide, text or shape and sends it with the request.
 - **Threads per file.** Requests and replies are grouped by deck, so everyone sees the same history.
 - **Steer and interrupt.** Redirect a running edit, or stop it.
