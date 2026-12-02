@@ -180,6 +180,10 @@ Before and after of two requests made through the pane. The add-in hid the origi
 
 ![Before and after: a consignment slide gains participant icons and tighter value text](docs/images/edit-before-after-2.png)
 
+The requests behind the second pair, as the pane shows them. Each thread names the slide, the instruction and the agent's reply.
+
+<img src="docs/images/nutbuddy-thread.png" alt="NUT Buddy pane with two threads on slide 21: make it more concise to remove overflow, and replace with compact persona cards, each with the agent's DONE reply" width="360">
+
 - **Selection-aware.** The pane reads the selected slide, text or shape and sends it with the request.
 - **Threads per file.** Requests and replies are grouped by deck, so everyone sees the same history.
 - **Steer and interrupt.** Redirect a running edit, or stop it.
