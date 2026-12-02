@@ -14,15 +14,9 @@ The deck stays editable after the build. NUT Buddy is a PowerPoint task pane tha
 
 The ROCKWOOL deck, edited through the pane. In the filmstrip, slides 21 and 23 are the hidden originals and 22 is the revision that the add-in inserted after 21.
 
-Before and after of two requests made through the pane. The add-in hid the original slide and inserted the revision straight after it. Both slides stay in the deck, so a reviewer can compare and revert.
+Before and after of the implementation timeline and risk slide. The add-in hid the original and inserted the revision straight after it. Both slides stay in the deck, so a reviewer can compare and revert.
 
-![Before and after: a made-to-order supply slide gains stakeholder cards and a cleaner flow diagram](docs/images/edit-before-after-1.png)
-
-![Before and after: a consignment slide gains participant icons and tighter value text](docs/images/edit-before-after-2.png)
-
-The full threads behind the second pair. Each thread names the slide, the instruction and the agent's reply.
-
-<img src="docs/images/nutbuddy-thread.png" alt="NUT Buddy pane with two threads on slide 21: make it more concise to remove overflow, and replace with compact persona cards, each with the agent's DONE reply" width="360">
+![Before: the original implementation timeline and risk slide, hidden. After: the revision with a heat-map risk matrix, shown.](docs/images/edit-before-after.png)
 
 - **Selection-aware.** The pane reads the selected slide, text or shape and sends it with the request.
 - **Threads per file.** Requests and replies are grouped by deck, so everyone sees the same history.
@@ -39,7 +33,7 @@ Slides from a case-competition deck (CBS Global 2026, ROCKWOOL case) made with t
 | | |
 | --- | --- |
 | ![Context slide with strengths, threats and a growth gap](docs/images/showcase-context.png) | ![Insight slide: how each buyer judges insulation and where competitors sit](docs/images/showcase-insight.png) |
-| ![Recommendation slide: performance advisory with a protection terms table](docs/images/showcase-recommendation.png) | ![Rollout slide: four-year timeline, go or no-go gates and a risk matrix](docs/images/showcase-rollout.png) |
+| ![Recommendation slide: performance advisory with a protection terms table](docs/images/showcase-recommendation.png) | ![Delivery slide: four steps from stock check to replenishment, with a value table and illustrative targets](docs/images/showcase-delivery.png) |
 
 ## Why
 
